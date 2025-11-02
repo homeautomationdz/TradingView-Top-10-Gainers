@@ -1,0 +1,114 @@
+===============================================
+TELEGRAM BOT SETUP GUIDE
+===============================================
+
+OVERVIEW:
+Your TradingView bot can now automatically send screenshots to Telegram!
+Follow these steps to set it up.
+
+STEP 1: CREATE A TELEGRAM BOT
+=============================
+
+1. Open Telegram app
+2. Search for "@BotFather" and start a chat
+3. Send the command: /newbot
+4. Choose a name for your bot (e.g., "My TradingView Bot")
+5. Choose a username (must end with "bot", e.g., "mytradingview_bot")
+6. BotFather will give you a TOKEN - COPY THIS!
+   Example: 123456789:ABCdefGHIjklMNOpqrsTUVwxyz
+
+STEP 2: GET YOUR CHAT ID
+========================
+
+Method A - Easy Way:
+1. Search for "@userinfobot" on Telegram
+2. Start a chat and send any message
+3. It will reply with your chat ID
+
+Method B - Manual Way:
+1. Send a message to your new bot
+2. Open this URL in browser (replace YOUR_BOT_TOKEN):
+   https://api.telegram.org/botYOUR_BOT_TOKEN/getUpdates
+3. Look for "chat":{"id": YOUR_CHAT_ID}
+4. Copy the chat ID number
+
+STEP 3: CONFIGURE THE BOT
+=========================
+
+1. Open "telegram_config.py" file
+2. Replace "YOUR_BOT_TOKEN_HERE" with your actual bot token
+3. Replace "YOUR_CHAT_ID_HERE" with your actual chat ID
+4. Change "enabled": False to "enabled": True
+
+Example:
+TELEGRAM_CONFIG = {
+    "bot_token": "123456789:ABCdefGHIjklMNOpqrsTUVwxyz",
+    "chat_id": "987654321",
+    "enabled": True,
+    ...
+}
+
+STEP 4: TEST THE SETUP
+======================
+
+Run this command to test:
+    python telegram_sender.py
+
+If successful, you'll see:
+- Configuration: Telegram is configured
+- Connection: Connected to bot: YourBotName
+- Test message: Message sent successfully
+
+STEP 5: RUN THE BOT WITH TELEGRAM
+==================================
+
+Now run the main bot:
+    python telegram_bot.py
+
+The bot will:
+1. Take a screenshot of TradingView
+2. Save it locally
+3. Automatically send it to your Telegram chat!
+
+TROUBLESHOOTING:
+===============
+
+Problem: "Bot token not configured"
+Solution: Make sure you copied the token correctly from BotFather
+
+Problem: "Chat ID not configured"  
+Solution: Get your chat ID using @userinfobot or the manual method
+
+Problem: "Invalid bot token"
+Solution: Create a new bot with BotFather and get a fresh token
+
+Problem: "Connection failed"
+Solution: Check your internet connection and bot token
+
+Problem: "Failed to send photo"
+Solution: Make sure your bot has permission to send messages
+
+ADVANCED FEATURES:
+=================
+
+Group Chats:
+- Add your bot to a group chat
+- Get the group chat ID (will be negative number)
+- Use that as your chat_id
+
+Scheduling:
+- The bot can be scheduled to run automatically
+- Screenshots will be sent to Telegram at regular intervals
+
+Custom Messages:
+- Edit the message_template in telegram_config.py
+- Add emojis, custom text, or formatting
+
+SECURITY NOTES:
+==============
+
+- Keep your bot token secret (don't share it)
+- Only you can message your bot by default
+- Bot tokens can be regenerated if compromised
+
+ENJOY YOUR AUTOMATED TELEGRAM SCREENSHOTS! 📸📱
